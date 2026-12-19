@@ -77,7 +77,7 @@ Scene nits count a scene value of 1.0 as paper white, so they are what each pixe
 
 Both curves use Jed Smith's tunable sigmoid, which Troy Sobotka's AgX and Blender's AgX are built on. The input is the scene value of each channel after exposure, counted in stops from mid gray (0.18).
 
-SDR is Blender's AgX: a 16.5-stop window from 10 stops below mid gray to 6.5 above, toe and shoulder powers of 1.5, and an output decoded with a 2.4 power, which puts mid gray at 18% of white.
+SDR is Blender's AgX: a 16.5-stop window from 10 stops below mid gray to 6.5 above, toe and shoulder powers of 1.5, and an output decoded with a 2.4 power, which puts mid gray at 18% of white. That light is then encoded for the display.
 
 HDR:
 
@@ -119,7 +119,7 @@ The pass reproduces the engine's tonemapper step by step, with the same settings
 - Color grading: white balance and color temperature, saturation, contrast, gamma, gain and offset for the whole image and for shadows, mid-tones and highlights, Expand Gamut, Blue Correction and Tone Curve Amount. With color grading turned off (the Color Grading show flag or `r.Color.Grading 0`) the defaults apply, as in the engine.
 - Color grading LUT textures, blended as the engine blends them, and `r.Color.Min/Mid/Max`, on SDR output.
 - Camera fades.
-- Output for sRGB, Rec.709 and explicit-gamma displays, HDR10 (PQ) and scRGB HDR, and scene captures with Final Color (with tone curve) in Linear sRGB gamut. SDR sRGB output is encoded with the 2.4 power AgX is defined with, as Blender encodes it. Set `r.LUT.TonemappingSDRInvEOTF 0` to encode with the sRGB curve instead.
+- Output for sRGB, Rec.709 and explicit-gamma displays, HDR10 (PQ) and scRGB HDR, and scene captures with Final Color (with tone curve) in Linear sRGB gamut. SDR sRGB output is encoded with the sRGB curve, as on Blender's sRGB display. Set `r.LUT.TonemappingSDRInvEOTF 1` for the 2.4 power of Blender's Rec.1886 display, which lifts the shadows on an sRGB monitor.
 - Quantization dither (`r.BackbufferQuantizationDitheringOverride`), alpha propagation (`r.PostProcessing.PropagateAlpha`), the HMD hidden area mask, and gamma-only output when the Tonemapper show flag is off.
 
 Blue Correction defaults to 0.6 and Expand Gamut to 1, as in the engine. Blue Correction desaturates bright saturated blues a little to keep them from turning violet, and Expand Gamut pushes bright saturated colors outward. Blender's AgX has neither step, so set both to 0 to match Blender. Grays are unaffected.
